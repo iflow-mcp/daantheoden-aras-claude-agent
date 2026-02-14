@@ -9,12 +9,12 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-URL = os.getenv('API_URL')
-USERNAME = os.getenv('API_USERNAME')
-PASSWORD = os.getenv('API_PASSWORD')
-DATABASE = os.getenv('ARAS_DATABASE')
+URL = os.getenv('API_URL', 'https://example-aras.com/Database')
+USERNAME = os.getenv('API_USERNAME', 'test_user')
+PASSWORD = os.getenv('API_PASSWORD', 'test_password')
+DATABASE = os.getenv('ARAS_DATABASE', 'Database')
 TIMEOUT = int(os.getenv('API_TIMEOUT', '30'))
 RETRY_COUNT = int(os.getenv('API_RETRY_COUNT', '3'))
 RETRY_DELAY = int(os.getenv('API_RETRY_DELAY', '1'))
 LOG_LEVEL = os.getenv('LOG_LEVEL', 'INFO')
-LOG_FILE = os.getenv('LOG_FILE', 'api_client.log') 
+LOG_FILE = os.getenv('LOG_FILE', 'api_client.log')

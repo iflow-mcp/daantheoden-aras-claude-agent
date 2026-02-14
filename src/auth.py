@@ -20,10 +20,10 @@ def get_bearer_token():
         # Create OAuth2 session with Resource Owner Password Credentials Grant
         client = LegacyApplicationClient(client_id='IOMApp')
         oauth = OAuth2Session(client=client)
-        
+
         # Token endpoint for Aras
         token_url = f"{URL}/oauthserver/connect/token"
-        
+
         # Get token using username/password (with database parameter)
         token = oauth.fetch_token(
             token_url=token_url,
@@ -33,9 +33,9 @@ def get_bearer_token():
             scope='openid Innovator offline_access',
             database=DATABASE  # Aras requires database parameter
         )
-        
+
         return token['access_token']
-        
+
     except Exception as err:
         import sys
         print(f"Error in get_bearer_token: {err}", file=sys.stderr)
@@ -46,7 +46,7 @@ def get_bearer_token_manual():
     """Fallback manual OAuth 2.0 implementation."""
     try:
         token_url = f"{URL}/oauthserver/connect/token"
-        
+
         # Prepare OAuth 2.0 token request with database parameter
         token_data = {
             "grant_type": "password",
@@ -65,12 +65,12 @@ def get_bearer_token_manual():
                 'Content-Type': 'application/x-www-form-urlencoded'
             }
         )
-        
+
         token_response.raise_for_status()
         token_json = token_response.json()
-        
+
         return token_json["access_token"]
-        
+
     except requests.exceptions.HTTPError as http_err:
         import sys
         print(f"HTTP error in get_bearer_token_manual: {http_err}", file=sys.stderr)
@@ -79,4 +79,4 @@ def get_bearer_token_manual():
     except Exception as err:
         import sys
         print(f"Error in get_bearer_token_manual: {err}", file=sys.stderr)
-        raise err 
+        raise err
